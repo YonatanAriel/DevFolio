@@ -34,7 +34,7 @@ export default function SignIn() {
 
     try {
       const response = await sendSignInData({ email, password });
-      if (response === "User not exist" || response === "password mismatch") {
+      if (response === "Invalid email or password") {
         setErrorMessage("Wrong email or password");
         setShowLoadingSpinner(false);
         return;

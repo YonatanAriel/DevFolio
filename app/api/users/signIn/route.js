@@ -17,12 +17,14 @@ export async function POST(req) {
 
   const user = await User.findOne({ email: body.email }, "+password");
   if (!user) {
-    return new NextResponse(JSON.stringify("User not exist"), { status: 200 });
+    return new NextResponse(JSON.stringify("Invalid email or password"), {
+      status: 200,
+    });
   }
 
   const isPasswordMatch = bcrypt.compareSync(body.password, user.password);
   if (!isPasswordMatch) {
-    return new NextResponse(JSON.stringify("password mismatch"), {
+    return new NextResponse(JSON.stringify("Invalid email or password"), {
       status: 200,
     });
   }
